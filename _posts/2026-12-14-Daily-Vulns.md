@@ -1,0 +1,12 @@
+---
+title: 2026-12-14 Daily Vulns
+date: 2026-12-14
+categories: [VULNERABILITIES]
+tags: []
+---
+
+# NEW:
+
+| CVE            | vendor-product    | description                                                                                                                                                                                                                                                                                                                                           | metric                     | Referenceurl                                                                | title                                                    | GithubURL                                                        |                                                                                                                                   |
+| -------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| CVE-2025-15717 | Unknown - UsersWP | The UsersWP WordPress plugin before 1.2.37 does not sanitise and escape the icon setting of its form builder fields before it is used in an admin page, which could allow high privilege users such as admin to perform Stored Cross-Site Scripting attacks even when the unfiltered\_html capability is disallowed (for example in multisite setup). | CNA n/a CVSS3.1: 3.5 - LOW | [0](https://wpscan.com/vulnerability/2d432fcb-8134-4eb9-b3e6-10f4acf3701d/) | Exploitation: noneAutomatable: noTechnical Impact: total | UsersWP < 1.2.37 - Admin+ Stored XSS via Form Builder Field Icon | [github](https://github.com/cisagov/vulnrichment/raw/aa4dcf412977a498fe5ce214ba130367d63980b4/2025%2F15xxx%2FCVE-2025-15717.json) |
