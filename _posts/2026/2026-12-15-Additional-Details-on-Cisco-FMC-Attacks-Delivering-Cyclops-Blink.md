@@ -1,0 +1,18 @@
+---
+title: Additional Details on Cisco FMC Attacks Delivering Cyclops Blink
+date: 2026-12-15
+categories: [CYBERSECURITY]
+tags: [CISCO,MALWARE,CYBERSECURITY,THREAT-ACTORS]
+---
+
+## Additional Details on Cisco FMC Attacks Delivering Cyclops Blink 🚨
+
+In a 2026 campaign, threat actors compromised internet-facing Cisco Firewall Management Center (FMC) devices and deployed open-source tunneling software along with a sophisticated implant. Counter Threat Unit™ (CTU) analysis of the implant samples revealed significant code overlap with the Cyclops Blink malware, likely associated with the Russia-based IRON VIKING threat group (also known as Sandworm and Seashell Blizzard). CTU™ researchers assess with high confidence that the implants are a Cyclops Blink variant compiled for x86-64 Linux systems, enhanced with additional intelligence-gathering capabilities.
+
+Several weeks after the March 3 disclosure of a critical vulnerability (CVE-2026-20079) impacting Cisco FMC devices, Sophos detected malicious command-line activity originating from IP address 89[.]34[.]96[.]56. Analysis of this activity led to a compromised FMC device where an attacker issued shell commands that explored account details in the `/etc/passwd` and `/etc/shadow` files, gathered host information via `uname -a`, listed various directory contents, and added a new account named 'ciscoSupport'. After setting a custom password for the new account, the threat actor logged in using the `su` command, listed the contents of `/tmp`, and changed the permissions of a file downloaded from 89[.]34[.]96[.]56 to make it executable. Network telemetry showed hourly connections from the FMC device to that IP address on ports 43856 and 49172. Sophos researchers analyzed the file (timezone_check) and identified it as an updated Cyclops Blink variant.
+
+Evidence indicated that other threat actors gained access to the compromised FMC devices. For instance, they used Wget to download a copy of the open-source Chisel tunneling tool (chisel_1.11.5_linux_amd64) from 91[.]214[.]78[.]118:8000 to one FMC device. Subsequent connections between the device and the remote server via ports 443 and 22 indicated an active tunnel. The attackers then conducted internal discovery by probing internal Active Directory accounts and moved laterally into critical domain infrastructure via multiple administrative accounts that they likely compromised. In a separate incident, CTU researchers identified another Cyclops Blink implant on a compromised Cisco FMC device, sharing the same functionality and embedded C2 configuration as the other 2026 sample.
+
+Multiple crontab-based backdoor and persistence mechanisms were identified on the compromised Cisco FMC appliances exploited in this campaign. One crontab entry is a bash script that decrypts and executes a Base64-encoded blob checking for the presence of a running process named 'defunct'. CTU analysis determined that 'defunct' is a copy of the open-source Global Socket (gsocket) networking toolkit, with a related 'defunct.dat' file as its associated secrets file. A second crontab entry runs a shell script (`/usr/local/bin/start-gost.sh`) that modifies the local firewall and starts a SOCKS5 tunnel using a copy of the open-source GO Simple Tunnel (gost) tunneling tool. A third crontab entry establishes and maintains a netcat named pipe reverse shell with the external host 89[.]44[.]80[.]7. Organizations should identify and patch Cisco FMC devices vulnerable to CVE-2026-20079 and CVE-2026-20316 as appropriate.
+
+[Read full article](https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink)
