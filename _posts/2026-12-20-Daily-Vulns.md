@@ -1,0 +1,13 @@
+---
+title: 2026-12-20 Daily Vulns
+date: 2026-12-20
+categories: [VULNERABILITIES]
+tags: []
+---
+
+# NEW:
+
+| CVE             | vendor-product                | description                                                                                                                                                                                                              | metric                         | Referenceurl                                                                               | title                                                      | GithubURL                                         |                                                                                                                                     |
+| --------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| CVE-2026-102009 | IBM - WebSphere Extreme Scale | IBM WebSphere Extreme Scale 8.6.1.0 through 8.6.2.2 could allow a remote attacker to bypass security restrictions due to the absence of anti-CSRF tokens.                                                                | CVSS3.1: 6.5 - MEDIUM          | [0](https://www.ibm.com/support/pages/node/7299469)                                        | Exploitation: noneAutomatable: noTechnical Impact: partial | undefined                                         | [github](https://github.com/cisagov/vulnrichment/raw/990abc310e99b573d162046d421141024f751e12/2026%2F102xxx%2FCVE-2026-102009.json) |
+| CVE-2025-33021  | Nokia - ZTS                   | An input validation vulnerability was discovered in ZTS' CLI and SFTP Log Services. The vulnerability could potentially lead to remote code execution. Deployments based on Istio are not affected by the vulnerability. | CNA n/a CVSS3.1: 10 - CRITICAL | [0](https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-33021/) | Exploitation: noneAutomatable: yesTechnical Impact: total  | An Improper Input Validation Vulnerability in ZTS | [github](https://github.com/cisagov/vulnrichment/raw/ec8376cb78e64a8dc36cd8be71cb97add8712837/2025%2F33xxx%2FCVE-2025-33021.json)   |
