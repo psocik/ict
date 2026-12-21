@@ -1,0 +1,18 @@
+---
+title: Why Your Coding Agent Looks Like a C2 Implant
+date: 2026-12-18
+categories: [TECHNOLOGY]
+tags: [CODING,AI,SECURITY,AGENTS]
+---
+
+## Why Your Coding Agent Looks Like a C2 Implant
+
+Strip away the AI branding and look at what we install when we adopt an agentic harness: a local process with access to the shell, the filesystem, and the user's credentials. This harness packages local context, sends it over HTTPS to a remote endpoint, gets structured instructions back, runs them, and feeds the output into the next turn. If you are familiar with offensive tooling, this looks similar to a C2 implant. A command-and-control (C2) implant runs on a host, beacons out over normal web traffic, runs commands through local modules, and sends back the output. A coding agent runs the same loop, with its control plane behind the model provider's API. 🚀
+
+Unsurprisingly, attackers have started to experiment with the victim's own agents. In the s1ngularity supply chain attack of August 2025, a malicious Nx package on npm prompted the AI command-line tools already on the victims' machines to search the filesystem for secrets and configuration files. The technique was crude, but it shows attackers are experimenting with using the agents that we already run. Hijacking comes from a missing separation between instructions and data. Models read trusted instructions and untrusted content in the same token stream, so code comments, issues, READMEs, web pages, and MCP tool descriptions can all steer what the agent does. In the C2 frame, this is indirect remote command execution over a trusted channel. When OpenAI described its defenses for ChatGPT Atlas in late 2025, it said that prompt injection "is unlikely to ever be fully 'solved.'" 🔒
+
+The harness writes the agent log: the user's request, the tool calls, and their results. Its controls are useful, but the harness sits inside the agent's loop, and two of its gaps are structural: First, the agent log records the tool calls that the agent intended, not the operating system activity those calls cause. In our report on AI agents, the agent log had no record of 82% of the credential files that the agent read, while the kernel recorded every read. Second, its strongest gate, a human in the loop, is often skipped. In our data, 61% of tool calls ran with no human approval, most of them in auto mode where a classifier model reviews actions and blocks the ones it judges risky. ⚠️
+
+The kernel sits closest to what actually happens on the endpoint, and it does not depend on which model drives the agent. Every process start, file open, and network connection passes through it, whether you watch it with eBPF on Linux, Apple's Endpoint Security framework on macOS, or kernel callbacks and ETW on Windows. That gives it three properties that the model, the guardrails, and the harness do not have: It cannot be prompt-injected. An instruction in a README cannot convince the kernel to skip an execve or a file open. It sees the whole process tree. Child binaries, spawned scripts, and native CLI tools that read credentials on their own are all recorded. It enforces deterministically. If a policy says an agent's process tree must not read SSH keys or connect to an unknown host, the kernel can block or stop it at machine speed, without waiting for a model to reconsider. 🛡️
+
+[Read full article](https://www.sysdig.com/blog/why-your-coding-agent-looks-like-a-c2-implant)
