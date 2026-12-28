@@ -1,0 +1,20 @@
+---
+title: Hf Commit History Exposed An Attackers Ai Infrastructure Testing Lab
+date: 2026-12-27
+categories: [AI SECURITY]
+tags: [AI,SECURITY,INFRASTRUCTURE,ATTACK,REPOSITORIES]
+---
+
+## Hf Commit History Exposed An Attackers Ai Infrastructure Testing Lab
+
+The JFrog Security Research team uncovered a coordinated campaign abusing Hugging Face repositories to test multiple attack techniques against AI model ingestion infrastructure. 🚀 The investigation identified more than 40 systematically named repositories containing crafted model files, malicious Python pickle payloads, malformed SafeTensors objects, and probes for server-side request forgery (SSRF) and injection vulnerabilities.
+
+The campaign appears designed to target the backend infrastructure responsible for downloading and processing Hugging Face-hosted LoRA models, with several indicators pointing to fal.ai as the intended target. Rather than relying on a single exploitation technique, the operator published a collection of purpose-built repositories to investigate different potential weaknesses in the model ingestion pipeline, including unsafe deserialization, internal service exposure, metadata access, and file validation. Our investigation identified two Hugging Face accounts involved in the campaign: reyaelora7976 and introvoyz041. Although the accounts have very different publishing histories, both published campaign-related repositories on December 20, 2026. The synchronized activity, combined with shared infrastructure and matching repository templates, points to a common testing operation.
+
+The strongest connection is the exact webhook.site collector: hxxps://webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32. The same collector identifier appears in multiple independent artifacts, including the selected-environment pickle published under introvoyz041, the complete-environment Python pickle under reyaelora7976, the shell-based environment collection payload under reyaelora7976, and the JavaScript probes hosted in the brandkit-site Space. The reuse of this unique collector across different repositories and execution contexts provides a strong link between the activities.
+
+Several repositories are dedicated to testing SSRF through different input and request-handling scenarios. Examples include fal-ssrf-meta1 for metadata endpoint probing, fal-ssrf-kv1 for key-value service access testing, fal-ssrf-ref1 for reference-based request testing, and fal-ssrf-ref302 for redirect-related SSRF testing. The targets include internal services and cloud metadata endpoints, including the AWS Instance Metadata Service at 169.254.169.254, Google Cloud metadata at metadata.google.internal, and localhost services on ports 3000, 6379, 8500, 9090, 4646, and 8188. These ports are associated with services commonly found in development and AI infrastructure, including Redis, Consul, Prometheus, Nomad, and ComfyUI.
+
+The repository collection also includes multiple malformed SafeTensors files designed to exercise parser validation and error handling. The examples include oversized declared header lengths, out-of-range and overlapping tensor offsets, unsupported data types including I7, nested or non-string metadata values, inconsistent tensor shapes and byte counts, and headers containing thousands of padding entries, reaching approximately 1 MB. One of the more interesting findings comes from the repository's commit history. The fal-lora-46089 repository contains repeated transitions in which files with .safetensors extensions alternate between legitimate tensor fixtures and malicious pickle content. This sequence resembles a time-of-check-to-time-of-use (TOCTOU) test. In a potential TOCTOU scenario, an ingestion service validates a legitimate model file, but the content subsequently retrieved or loaded differs from the content that was validated.
+
+To read the complete article see: [Read full article](https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/) 
